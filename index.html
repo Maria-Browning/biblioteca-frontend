@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my own library</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔖</text></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">🌸</span>
+                    personal library
+                </h1>
+                <nav class="nav">
+                    <button class="nav-btn active" data-page="home">home</button>
+                    <button class="nav-btn" data-page="add">add book</button>
+                    <button class="nav-btn" data-page="stats">click here to see something magic</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- main content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- homepage -->
+            <div id="page-home" class="page active">
+                <!-- filters -->
+                <div class="filters-section">
+                    <h2 class="section-title">my books</h2>
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="filter-status">status</label>
+                            <select id="filter-status" class="filter-select">
+                                <option value="">all</option>
+                                <option value="unread">unread</option>
+                                <option value="reading">reading</option>
+                                <option value="read">read</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filter-genre">genre:</label>
+                            <select id="filter-genre" class="filter-select">
+                                <option value="">all</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="search-input">search</label>
+                            <input type="text" id="search-input" class="search-input" placeholder="search here <3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- booklist -->
+                <div id="books-container" class="books-grid">
+                    <!-- js cards -->
+                </div>
+
+                <!-- loading -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>...</p>
+                </div>
+
+                <!-- empty state -->
+                <div id="empty-state" class="empty-state hidden">
+                    <span class="empty-icon">📖</span>
+                    <h3>nothing found ):</h3>
+                </div>
+            </div>
+
+            <!-- add book page -->
+            <div id="page-add" class="page">
+                <div class="form-container">
+                    <h2 class="section-title" id="form-title">add a new book here</h2>
+                    <form id="book-form" class="book-form">
+                        <input type="hidden" id="book-id">
+                        
+                        <div class="form-group">
+                            <label for="book-title">book name *</label>
+                            <input type="text" id="book-title" class="form-input" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-author">author *</label>
+                                <select id="book-author" class="form-input" required>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="book-year">publication date</label>
+                                <input type="number" id="book-year" class="form-input" min="1000" max="2100">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="book-genre">genre</label>
+                                <input type="text" id="book-genre" class="form-input" list="genres-list">
+                                <datalist id="genres-list">
+                                    <option value="Romance">
+                                    <option value="Science Fiction">
+                                    <option value="Fantasy">
+                                    <option value="Thriller">
+                                    <option value="Horror">
+                                    <option value="Biography">
+                                    <option value="History">
+                                    <option value="Poetry">
+                                    <option value="Magical Realism">
+                                    <option value="Mystery">
+                                </datalist>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="book-status">status</label>
+                                <select id="book-status" class="form-input">
+                                    <option value="unread">unread</option>
+                                    <option value="reading">reading</option>
+                                    <option value="read">read</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-rating">give some stars here</label>
+                            <div class="rating-container">
+                                <div class="stars" id="rating-stars">
+                                    <span class="star" data-rating="1">★</span>
+                                    <span class="star" data-rating="2">★</span>
+                                    <span class="star" data-rating="3">★</span>
+                                    <span class="star" data-rating="4">★</span>
+                                    <span class="star" data-rating="5">★</span>
+                                </div>
+                                <input type="hidden" id="book-rating" value="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-synopsis">synopsis</label>
+                            <textarea id="book-synopsis" class="form-textarea" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">save</button>
+                            <button type="button" class="btn btn-secondary" id="cancel-btn">cancel</button>
+                        </div>
+                    </form>
+
+                    <!-- add new author form -->
+                    <div class="add-author-section">
+                        <h3 class="subsection-title">add new author</h3>
+                        <form id="author-form" class="author-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="author-name">author name *</label>
+                                    <input type="text" id="author-name" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="author-nationality">nationality</label>
+                                    <input type="text" id="author-nationality" class="form-input">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-secondary btn-small">add author</button>
+                        </form>
+
+                        <!-- registered authors list -->
+                        <div id="authors-list-section" style="margin-top:1.5rem;">
+                            <h4 style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.75rem;">registered authors</h4>
+                            <div id="authors-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- statistic page -->
+            <div id="page-stats" class="page">
+                <h2 class="section-title">library's statistic</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-total">0</h3>
+                            <p class="stat-label">books</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-rating">0.0</h3>
+                            <p class="stat-label">rating</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-read">0</h3>
+                            <p class="stat-label">read books</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <h3 class="stat-value" id="stat-reading">0</h3>
+                            <p class="stat-label">reading rn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3 class="chart-title">books by genre</h3>
+                        <div id="genre-chart" class="chart"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 class="chart-title">reading status</h3>
+                        <div id="status-chart" class="chart"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- book details modal -->
+    <div id="book-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div id="modal-body">
+                <!-- modal js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- toast notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
