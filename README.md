@@ -1,290 +1,193 @@
-# Biblioteca Pessoal - Front-end
+# Personal Library - Front-end 🌸
 
-## Descrição do Projeto
+## Project Description
 
-Interface web desenvolvida como Single Page Application (SPA) para o sistema de gerenciamento de biblioteca pessoal. Este projeto faz parte do MVP (Minimum Viable Product) da disciplina de Desenvolvimento Full Stack Básico da PUC-RJ.
+A web interface developed as a **Single Page Application (SPA)** for a personal library management system. This project is the MVP (Minimum Viable Product) for the Basic Full Stack Development course at **PUC-Rio**.
 
-A aplicação oferece uma interface moderna, intuitiva e responsiva para gerenciar livros e autores, com funcionalidades de cadastro, edição, exclusão, filtragem e visualização de estatísticas.
+The application offers a modern, intuitive, and responsive interface to manage books and authors, featuring registration, editing, deletion, filtering, and statistical visualization.
 
-## Funcionalidades
+## Features
 
-### Página Inicial
-- **Visualização em cards** de todos os livros cadastrados
-- **Filtros dinâmicos** por status de leitura, gênero e busca por título/autor
-- **Modal de detalhes** ao clicar em um livro
-- **Ações rápidas** de editar e deletar em cada card
+### Home Page
+- **Card-based view** of all registered books.
+- **Dynamic filters** by reading status, genre, and search by title/author.
+- **Details modal** accessible by clicking on a book.
+- **Quick actions** to edit and delete directly on each card.
 
-### Página de Cadastro/Edição
-- **Formulário completo** para adicionar novos livros
-- **Edição de livros** existentes
-- **Sistema de avaliação** com estrelas interativas
-- **Seleção de autor** com opção de cadastrar novos autores
-- **Validação de campos** obrigatórios
+### Registration/Edit Page
+- **Complete form** to add new books.
+- **Existing book editing** functionality.
+- **Rating system** with interactive stars.
+- **Author selection** with the option to register new authors.
+- **Field validation** for mandatory inputs.
 
-### Página de Estatísticas
-- **Cards informativos** com métricas principais:
-  - Total de livros
-  - Avaliação média
-  - Livros lidos
-  - Livros em leitura
-- **Gráficos de barras** mostrando:
-  - Distribuição por gênero
-  - Distribuição por status de leitura
+### Statistics Page
+- **Informational cards** with key metrics:
+  - Total books
+  - Average rating
+  - Books read
+  - Books currently being read
+- **Bar charts** showing:
+  - Distribution by genre
+  - Distribution by reading status
 
-### Recursos Adicionais
-- **Navegação SPA** sem recarregamento de página
-- **Design responsivo** para dispositivos móveis
-- **Notificações toast** para feedback de ações
-- **Loading states** durante carregamento de dados
-- **Empty states** quando não há dados
+### Additional Resources
+- **SPA Navigation** without page reloads.
+- **Responsive design** for mobile devices.
+- **Toast notifications** for action feedback.
+- **Loading states** during data fetching.
+- **Empty states** when no data is available.
 
-## Tecnologias Utilizadas
+## Technologies Used
 
-- **HTML5** - Estrutura semântica da aplicação
-- **CSS3** - Estilização personalizada com:
-  - Variáveis CSS para temas
-  - Flexbox e Grid para layouts
-  - Animações e transições
-  - Design responsivo com media queries
-- **JavaScript (ES6+)** - Lógica da aplicação:
-  - Fetch API para comunicação com back-end
-  - Async/await para operações assíncronas
-  - Manipulação do DOM
-  - Gerenciamento de estado
+- **HTML5** – Semantic application structure.
+- **CSS3** – Custom styling featuring:
+  - CSS Variables for themes.
+  - Flexbox and Grid for layouts.
+  - Animations and transitions.
+  - Responsive design via media queries.
+- **JavaScript (ES6+)** – Application logic:
+  - Fetch API for back-end communication.
+  - Async/await for asynchronous operations.
+  - DOM Manipulation.
+  - State management.
 
-## Estrutura de Arquivos
+## File Structure
 
 ```
 biblioteca-frontend/
-├── index.html           # Página principal da SPA
+├── index.html           # Main SPA page
 ├── css/
-│   └── styles.css      # Estilos personalizados
+│   └── styles.css       # Custom styles
 ├── js/
-│   ├── api.js          # Módulo de comunicação com a API
-│   └── app.js          # Lógica principal da aplicação
-├── assets/             # Recursos estáticos (imagens, ícones)
-└── README.md           # Documentação do projeto
+│   ├── api.js           # API communication module
+│   └── app.js           # Main application logic
+├── assets/              # Static assets (images, icons)
+└── README.md            # Project documentation
 ```
 
-## Arquitetura da Aplicação
+## Application Architecture
 
-### Padrão SPA (Single Page Application)
+### SPA Pattern (Single Page Application)
 
-A aplicação utiliza o padrão SPA, onde todas as páginas são carregadas em um único arquivo HTML e a navegação é gerenciada via JavaScript, sem recarregar a página.
+The application follows the SPA pattern, where all "pages" are loaded within a single HTML file, and navigation is managed via JavaScript without refreshing the page.
 
-**Benefícios:**
-- Experiência de usuário mais fluida
-- Menor consumo de banda após carregamento inicial
-- Transições suaves entre páginas
-- Estado da aplicação mantido em memória
+**Benefits:**
+- Fluid user experience.
+- Lower bandwidth consumption after initial load.
+- Smooth transitions between views.
+- Application state maintained in memory.
 
-### Módulos JavaScript
+### JavaScript Modules
 
-#### api.js - Camada de Comunicação
-Centraliza todas as requisições HTTP para o back-end:
-- `listarLivros()` - GET /api/livros
-- `buscarLivro(id)` - GET /api/livros/{id}
-- `cadastrarLivro(livro)` - POST /api/livros
-- `atualizarLivro(id, livro)` - PUT /api/livros/{id}
-- `deletarLivro(id)` - DELETE /api/livros/{id}
-- `listarAutores()` - GET /api/autores
-- `cadastrarAutor(autor)` - POST /api/autores
-- `obterEstatisticas()` - GET /api/estatisticas
+#### api.js - Communication Layer
+Centralizes all HTTP requests to the back-end using the API object:
 
-#### app.js - Lógica da Aplicação
-Gerencia toda a interface e interação:
-- Gerenciamento de estado da aplicação
-- Navegação entre páginas
-- Renderização dinâmica de componentes
-- Manipulação de formulários
-- Filtros e busca
-- Modais e notificações
+API.listBooks() – GET /books
+API.getBook(id) – GET /books/{id}
+API.addBook(book) – POST /books
+API.updateBook(id, book) – PUT /books/${id}
+API.deleteBook(id) – DELETE /books/${id}
+API.listAuthors() – GET /authors
+API.addAuthor(author) – POST /authors
+API.deleteAuthor(id) – DELETE /authors/${id}
+API.getStats() – GET /stats
 
-### Gerenciamento de Estado
+#### app.js - Application Logic
+Manages the interface and interactions:
+- Application state management.
+- Page navigation.
+- Dynamic component rendering.
+- Form handling.
+- Filters and search.
+- Modals and notifications.
 
-A aplicação utiliza um objeto global `AppState` para manter o estado:
+### State Management
+
+The application uses a global `AppState` object to maintain the state:
 
 ```javascript
 const AppState = {
-    livros: [],        // Lista de livros
-    autores: [],       // Lista de autores
-    filtros: {         // Filtros ativos
+    books: [],        // List of books
+    authors: [],       // List of authors
+    filters: {         // Active filters
         status: '',
-        genero: '',
-        busca: ''
+        genre: '',
+        search: ''
     },
-    livroEditando: null  // Livro em edição
+    editingBook: null  // Book currently being edited
 };
 ```
 
-## Instruções de Instalação
+## Installation Instructions
 
-### Pré-requisitos
+### Prerequisites
 
-- Navegador web moderno (Chrome, Firefox, Safari, Edge)
-- Back-end da API rodando em `http://localhost:5000`
+- A modern web browser (Chrome, Firefox, Safari, Edge).
+- The Back-end API running at `http://localhost:5000`.
 
-### Passo 1: Clonar o repositório
+### Step 1: Clone the Repository
 
 ```bash
-git clone <url-do-repositorio>
+git clone <repository-url>
 cd biblioteca-frontend
 ```
 
-### Passo 2: Executar a aplicação
+### Step 2: Run the Application
 
-**Opção 1: Abrir diretamente no navegador**
+**Option 1: Open directly in the browser**
+Simply open the `index.html` file in your browser:
+- **Linux/Mac:** `open index.html`
+- **Windows:** `start index.html`
 
-Basta abrir o arquivo `index.html` diretamente no navegador:
+**Option 2: Use a local HTTP server (Recommended)**
+To avoid potential CORS issues in some browsers:
+- **Python 3:** `python3 -m http.server 8000`
+- **Node.js (npx):** `npx http-server -p 8000`
+- **PHP:** `php -S localhost:8000`
 
-```bash
-# No Linux/Mac
-open index.html
+Then access: `http://localhost:8000`
 
-# No Windows
-start index.html
-```
-
-**Opção 2: Usar um servidor HTTP local (opcional)**
-
-Para evitar possíveis problemas de CORS em alguns navegadores:
-
-```bash
-# Usando Python 3
-python3 -m http.server 8000
-
-# Usando Node.js (npx)
-npx http-server -p 8000
-
-# Usando PHP
-php -S localhost:8000
-```
-
-Depois acesse: `http://localhost:8000`
-
-### Passo 3: Configurar a URL da API
-
-Se a API estiver rodando em uma porta diferente de 5000, edite o arquivo `js/api.js`:
-
+### Step 3: Configure API URL
+If your API is running on a port other than 5000, edit `js/api.js`:
 ```javascript
-const API_BASE_URL = 'http://localhost:5000/api';  // Altere aqui
+const API_BASE_URL = 'http://localhost:5000/api';  // Change here
 ```
 
-## Como Usar
+## How to Use
 
-### Visualizar Livros
+- **View Books:** The home page shows cards. Use filters at the top to sort by status, genre, or search.
+- **Add Book:** Click "Add Book" in the menu. Fill out the form, select or add an author, and rate it.
+- **Edit/Delete:** Use the pencil (✏️) or trash (🗑️) icons on the book cards.
+- **Statistics:** Click "Statistics" in the menu to see metrics and distribution charts.
 
-1. A página inicial mostra todos os livros em formato de cards
-2. Use os filtros no topo para filtrar por status, gênero ou buscar por título/autor
-3. Clique em um card para ver detalhes completos no modal
+## API Integration
 
-### Adicionar Livro
-
-1. Clique no botão "Adicionar Livro" no menu
-2. Preencha o formulário com as informações do livro
-3. Selecione um autor existente ou adicione um novo
-4. Clique nas estrelas para avaliar o livro
-5. Clique em "Salvar Livro"
-
-### Editar Livro
-
-1. Na página inicial, clique no ícone de lápis (✏️) no card do livro
-2. Altere as informações desejadas
-3. Clique em "Salvar Livro"
-
-### Deletar Livro
-
-1. Na página inicial, clique no ícone de lixeira (🗑️) no card do livro
-2. Confirme a exclusão
-
-### Adicionar Autor
-
-1. Na página "Adicionar Livro", role até a seção "Adicionar Novo Autor"
-2. Preencha nome e nacionalidade
-3. Clique em "Adicionar Autor"
-4. O autor estará disponível imediatamente no select
-
-### Visualizar Estatísticas
-
-1. Clique em "Estatísticas" no menu
-2. Veja as métricas principais em cards
-3. Analise os gráficos de distribuição
-
-## Integração com a API
-
-A aplicação faz chamadas para todas as rotas da API:
-
-| Ação | Método | Endpoint | Quando é chamado |
+| Action | Method | Endpoint | Trigger |
 |------|--------|----------|------------------|
-| Listar livros | GET | /api/livros | Ao carregar a página inicial |
-| Buscar livro | GET | /api/livros/{id} | Ao editar um livro |
-| Cadastrar livro | POST | /api/livros | Ao salvar novo livro |
-| Atualizar livro | PUT | /api/livros/{id} | Ao salvar edição |
-| Deletar livro | DELETE | /api/livros/{id} | Ao confirmar exclusão |
-| Listar autores | GET | /api/autores | Ao carregar formulário |
-| Cadastrar autor | POST | /api/autores | Ao adicionar autor |
-| Estatísticas | GET | /api/estatisticas | Ao acessar página de stats |
+| List books | GET | /api/books | On Home page load |
+| Find book | GET | /api/books/{id} | When editing a book |
+| Register book | POST | /api/books | On saving a new book |
+| Update book | PUT | /api/books/{id} | On saving an edit |
+| Delete book | DELETE | /api/books/{id} | On confirming deletion |
+| List authors | GET | /api/authors | On loading the form |
+| Register author | POST | /api/authors | When adding an author |
+| Statistics | GET | /api/stats | On accessing the Stats page |
 
-## Recursos de Interface
+## Interface Features
 
-### Design Responsivo
+- **Responsive Design:** Adapts to Desktop (Grid), Tablet (2 columns), and Mobile (Single column).
+- **Visual Feedback:** Includes loading spinners, toast notifications, and smooth hover effects.
+- **Accessibility:** Descriptive labels, button tooltips, and high color contrast.
 
-A aplicação se adapta a diferentes tamanhos de tela:
-- **Desktop**: Layout em grid com múltiplas colunas
-- **Tablet**: Grid com 2 colunas
-- **Mobile**: Layout em coluna única, navegação vertical
+## Important Notes
 
-### Feedback Visual
+### Requirement Compliance
+**SPA with Vanilla HTML, CSS, and JS** – No frameworks (React/Vue/Angular).
+**Custom CSS Styling** – Over 500 lines of custom CSS code.
+**Direct Browser Execution** – Works by opening `index.html`.
+**Full API Integration** – Connects to all 8 back-end endpoints.
+**Card Display** – Books are displayed in interactive visual cards.
 
-- **Loading spinner** durante carregamento de dados
-- **Toast notifications** para confirmação de ações
-- **Animações suaves** em transições e hover
-- **Estados vazios** com mensagens amigáveis
-
-### Acessibilidade
-
-- Labels descritivos em formulários
-- Botões com títulos (title attribute)
-- Contraste adequado de cores
-- Foco visível em elementos interativos
-
-## Observações Importantes
-
-### Conformidade com Requisitos
-
-✅ **SPA com HTML, CSS e JavaScript puro** - Sem frameworks como React, Vue ou Angular
-
-✅ **Estilização personalizada em CSS** - Mais de 500 linhas de CSS customizado
-
-✅ **Execução direta no navegador** - Funciona abrindo o index.html sem necessidade de build ou servidor
-
-✅ **Chamadas a todas as rotas da API** - Integração completa com os 8 endpoints
-
-✅ **Exibição em cards** - Livros exibidos em cards visuais e interativos
-
-✅ **Criatividade e interatividade** - Interface moderna com filtros, modal, gráficos e animações
-
-### Limitações Conhecidas
-
-- A aplicação assume que a API está rodando em `http://localhost:5000`
-- Não há persistência de estado no navegador (localStorage)
-- Não há sistema de autenticação/autorização
-
-## Melhorias Futuras
-
-Possíveis expansões para versões futuras:
-- Persistência de filtros no localStorage
-- Modo escuro (dark mode)
-- Exportação de dados em CSV/PDF
-- Sistema de tags para livros
-- Busca avançada com múltiplos critérios
-- Ordenação personalizada
-- Paginação para grandes coleções
-
-## Autor
-
-Projeto desenvolvido como MVP para a disciplina de Desenvolvimento Full Stack Básico - PUC-RJ
-
-## Licença
-
-Este projeto é de uso educacional.
+## Author
+Maria Browning - Project developed as an MVP for the Basic Full Stack Development course at **PUC-Rio**.
